@@ -1,46 +1,69 @@
-# Starbucks Toy Dataset
+# Starbucks Route Optimisation Dashboard
 
-Local working repository for the Starbucks route optimisation project originally built in Google Colab.
+This project is a Streamlit dashboard for comparing delivery route optimisation algorithms on Starbucks store datasets. It evaluates different routing methods using distance, estimated delivery cost, runtime, convergence behaviour, and stability across trials.
 
-## What Is In This Project
+## Features
 
-- `notebooks/Starbucks Toy dataset.ipynb` keeps the original Colab notebook.
-- `src/scotland_route_optimization.py` contains the first Scotland route optimisation code.
-- `src/abu_dhabi_route_optimization.py` contains the Abu Dhabi mall dataset work from the notebook marker `integrating ai and using abu dhabi data` onward.
-- `reports/project_understanding.md` summarises what has been done so far.
+- Interactive dashboard for UAE emirate delivery scenarios and a Stirling toy benchmark.
+- Regional hub routing model for Abu Dhabi and Dubai warehouse dispatch.
+- Algorithm comparison across:
+  - Genetic Algorithm
+  - Ant Colony Optimisation
+  - Forest-inspired Algorithm
+  - Brute Force for small validation scenarios
+  - Nearest Neighbour and Original Order baselines
+- Folium route maps with numbered delivery stops.
+- Performance charts for route distance, cost, runtime, convergence, and stability.
+- Export options for route tables, algorithm summaries, parameter evidence, and findings.
 
-## Project Summary
+## Project Structure
 
-The project compares route optimisation approaches for Starbucks store visits. It begins with a Scotland toy dataset, then extends the same idea to an Abu Dhabi mall dataset.
-
-The main techniques used are:
-
-- Haversine distance calculations between latitude/longitude points.
-- Route cost estimation using distance, average speed, driver cost, and stop cost.
-- Brute force search for small validation problems.
-- Genetic algorithm search for larger route options.
-- Ant colony optimisation.
-- Tree/forest style local search.
-- Runtime and result comparison using Pandas and Matplotlib.
-- Abu Dhabi map visualisation using Folium.
-- A route advisor that scores algorithm results and recommends a route.
+```text
+.
+├── dashboard.py
+├── main.py
+├── requirements.txt
+├── README.md
+└── src/
+    └── starbucks_routes/
+        ├── advisor.py
+        ├── algorithms.py
+        ├── dashboard_utils.py
+        ├── data.py
+        ├── experiment.py
+        ├── metrics.py
+        ├── models.py
+        └── plots.py
+```
 
 ## Setup
 
-Install the Python packages used by the notebook:
+Install the required Python packages:
 
 ```powershell
-pip install pandas matplotlib folium ipython
+pip install -r requirements.txt
 ```
+
+## Run the Dashboard
+
+Start the Streamlit app from the project folder:
+
+```powershell
+streamlit run dashboard.py
+```
+
+Then open the local URL shown in the terminal, usually:
+
+```text
+http://localhost:8501
+```
+
+## Method Summary
+
+The dashboard calculates route distance with the Haversine formula using store latitude and longitude coordinates. Delivery cost is estimated from distance, average travel speed, driver cost, vehicle cost, and fixed stop cost. Each selected algorithm is run under the same dataset, hub, objective function, and parameter settings so that the comparison is consistent.
+
+Brute Force is used only for small scenarios because the number of possible routes grows factorially. For larger store sets, the dashboard focuses on scalable heuristic and bio-inspired optimisation methods.
 
 ## Notes
 
-The extracted Python scripts preserve the notebook order. They are useful for editing and version control, but the notebook remains the safest file to run exactly as originally written.
-
-Git was not available on this machine when the project folder was created, so this is prepared as a local project folder. Once Git is installed, run this inside the folder:
-
-```powershell
-git init
-git add .
-git commit -m "Initial local version of Starbucks toy dataset project"
-```
+This is an academic prototype for route optimisation analysis. It uses coordinate-based routing and estimated delivery costs. Live traffic, delivery time windows, driver capacity, and road restrictions are outside the current scope and can be added in future work.
