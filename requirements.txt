@@ -1,0 +1,7 @@
+pandas
+matplotlib
+folium
+ipython
+streamlit
+altair
+plotly
